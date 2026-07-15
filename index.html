@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바삭촉촉 감자쿠키 레시피 🥔</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap');
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FDFAF8;
+    --warm-white: #FBF8EE;
+    --main: #B8860B;
+    --main-deep: #8B6508;
+    --main-light: #FBF3D0;
+    --accent: #D4A017;
+    --text: #1A1A1A;
+    --text-mid: #555;
+    --text-light: #888;
+    --border: #EDE0A8;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .coupang-bar {
+    background: var(--cream);
+    text-align: center;
+    padding: 7px 16px;
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #B8860B, #D4A017);
+    padding: 16px 24px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -22px; left: 50%;
+    transform: translateX(-50%);
+    width: 120%; height: 36px;
+    background: var(--cream);
+    border-radius: 50% 50% 0 0;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+  }
+  .hero-sub {
+    margin-top: 5px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  /* BADGE */
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 2px 24px 0;
+  }
+  .badge {
+    background: var(--main-light);
+    color: var(--main);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 20px 24px 0;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  /* INGREDIENTS */
+  .ingredient-group {
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+  .ingredient-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .ingredient-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .ingredient-row:last-child { border-bottom: none; }
+  .ingredient-name { font-weight: 500; }
+  .ingredient-amount {
+    font-weight: 700;
+    color: var(--main);
+    font-size: 14px;
+  }
+
+  /* KEY INGREDIENT */
+  .secret-box {
+    background: linear-gradient(135deg, #FBF3D0, #F5E48A);
+    border: 2px dashed var(--main);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .key-name {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Gaegu', sans-serif;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .key-amount {
+    font-size: 14px;
+    color: var(--text-mid);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .key-btn {
+    display: inline-block;
+    background: var(--main);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'Pretendard', sans-serif;
+    transition: background 0.2s;
+  }
+  .key-btn:hover { background: var(--main-deep); }
+
+  /* STEPS */
+  .steps { padding: 20px 24px 0; max-width: 480px; margin: 0 auto; }
+  .steps .section-title {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+  .step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    background: var(--main);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+  }
+  .step-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    font-weight: 400;
+  }
+  .step-text strong { font-weight: 700; }
+  .step-tip {
+    display: inline-block;
+    background: var(--main-light);
+    color: var(--main);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-top: 6px;
+  }
+
+  /* POINTS BOX */
+  .points-box {
+    max-width: 480px;
+    margin: 8px auto 0;
+    padding: 20px 24px;
+    box-sizing: border-box;
+  }
+  .points-box-inner {
+    background: var(--main-light);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #DFC850;
+  }
+  .points-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--main);
+    margin-bottom: 14px;
+  }
+  .point-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .point-item:last-child { margin-bottom: 0; }
+
+  /* SHARE */
+  .share-wrap {
+    max-width: 480px;
+    margin: 8px auto 32px;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+  .share-section {
+    background: var(--main);
+    border-radius: 16px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .share-title {
+    font-size: 15px;
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .share-copy-btn {
+    background: #fff;
+    color: var(--main-deep);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Pretendard', sans-serif;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .share-copy-btn:hover { opacity: 0.85; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 200;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- 쿠팡 파트너스 -->
+<div class="coupang-bar">
+  쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>🥔 바삭촉촉 감자쿠키 레시피</h1>
+  <p class="hero-sub">되직한 반죽 · 과자같은 바삭함 · 간단 완성</p>
+</div>
+
+<!-- BADGES -->
+<div class="badge-row">
+  <span class="badge">🥔 감자</span>
+  <span class="badge">🍪 바삭촉촉</span>
+  <span class="badge">⚡ 에어프라이어</span>
+</div>
+
+<!-- INGREDIENTS -->
+<div class="section">
+  <p class="section-title">🛒 재료</p>
+
+  <div class="ingredient-group">
+    <p class="ingredient-group-title">기본 재료</p>
+    <div class="ingredient-row">
+      <span class="ingredient-name">🥔 감자</span>
+      <span class="ingredient-amount">3~4알</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">🧈 버터</span>
+      <span class="ingredient-amount">반스푼 (25g)</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">🧂 소금 · 후추</span>
+      <span class="ingredient-amount">약간</span>
+    </div>
+  </div>
+
+  <!-- KEY INGREDIENT -->
+  <div class="secret-box">
+    <p class="key-name">✨ 핵심재료 <span style="font-size:22px;font-family:'Gaegu',sans-serif;color:var(--text-mid);">2스푼</span></p>
+    <p class="key-amount">되직한 반죽 · 바삭한 식감의 핵심</p>
+    <a class="key-btn" href="https://link.coupang.com/a/fpcN1NQQDs" target="_blank" rel="noopener">핵심재료 확인하기 👈 클릭</a>
+  </div>
+
+</div>
+
+<!-- STEPS -->
+<div class="steps">
+  <p class="section-title">👨🏻‍🍳 만드는 방법</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-text">
+      감자를 적당량 잘라 <strong>쪄주세요</strong>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-text">
+      찐 감자에 버터 · 후추 · 소금 약간 넣고 <strong>으깨주세요</strong>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-text">
+      으깨면서 <strong><a href="https://link.coupang.com/a/fpcN1NQQDs" target="_blank" rel="noopener" style="color:var(--main);text-decoration:underline;">✨핵심재료</a>를 2번에 나눠</strong> 같이 섞어주세요
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-text">
+      짤주머니에 넣고 <strong>종이호일 위에 짜주세요</strong>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-text">
+      오븐 또는 에어프라이어 <strong>180도 30분</strong> 구워주면 완성! 🍪
+    </div>
+  </div>
+
+</div>
+
+<!-- POINTS -->
+<div class="points-box">
+  <div class="points-box-inner">
+    <p class="points-title">✅ 핵심재료 포인트</p>
+    <div class="point-item">
+      <span>🥔</span>
+      <span>반죽이 <strong>질지 않고 되직하게</strong> 만들어줘요</span>
+    </div>
+    <div class="point-item">
+      <span>🍪</span>
+      <span>과자같은 <strong>바삭한 식감</strong>을 만들어줘요</span>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE -->
+<div class="share-wrap">
+  <div class="share-section">
+    <p class="share-title">🔗 이 레시피 공유하기</p>
+    <button class="share-copy-btn" onclick="copyLink()">링크복사</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      showToast('🔗 링크 복사 완료!');
+    });
+  }
+</script>
+
+</body>
+</html>
